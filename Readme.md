@@ -109,6 +109,8 @@ ENTIDADES:
     - cliente_id (FK -> Cliente)
     - dispositivo_id (FK -> Dispositivo)
     - tecnico_id (FK -> Tecnico)
+    - factura_id (FK -> Factura, puede ser NULL mientras la
+                  orden no se ha facturado todavia)
     - estado   (enum: RECIBIDO, DIAGNOSTICADO, EN_REPARACION,
                 LISTO, ENTREGADO)
     - descripcionProblema
@@ -128,11 +130,13 @@ ENTIDADES:
 
   Factura
     - id (PK)
-    - orden_id (FK -> OrdenReparacion)
     - manoObra
     - totalPiezas
     - total
     - fechaEmision
+    (Una factura puede agrupar varias OrdenReparacion, por
+    ejemplo varios dispositivos del mismo cliente facturados
+    juntos a fin de mes)
 
 
 RELACIONES Y CARDINALIDAD:
@@ -142,7 +146,7 @@ RELACIONES Y CARDINALIDAD:
   Dispositivo       (1) <-> (N)   OrdenReparacion
   Tecnico           (1) <-> (N)   OrdenReparacion
   OrdenReparacion   (N) <-> (N)   Pieza        [via OrdenPieza]
-  OrdenReparacion   (1) <-> (0..1) Factura
+  Factura           (1) <-> (N)   OrdenReparacion
 
 Notas sobre las relaciones:
   - Un cliente puede tener varios dispositivos y pedir varias
@@ -155,8 +159,11 @@ Notas sobre las relaciones:
     usa en muchas ordenes distintas -> relacion N a N resuelta
     con la tabla intermedia OrdenPieza, que ademas guarda la
     cantidad usada en cada orden.
-  - Cada orden genera como mucho una factura, y solo cuando se
-    cierra -> relacion 1 a 1 opcional (0..1).
+  - Una factura puede agrupar varias ordenes de reparacion (por
+    ejemplo, varios dispositivos del mismo cliente facturados
+    juntos a fin de mes) -> relacion 1 a N: la FK (factura_id)
+    va en OrdenReparacion, que es el lado "muchos". Mientras una
+    orden no se ha facturado todavia, factura_id es NULL.
 
 
 ----------------------------------------------------------
@@ -173,9 +180,10 @@ Notas sobre las relaciones:
   descontar el stock de esa pieza. Si no hay stock suficiente,
   se rechaza la operacion.
 
-- Solo se puede generar la Factura si la orden esta en estado
-  LISTO o ENTREGADO. El total se calcula como mano de obra +
-  suma de (precio de cada pieza x cantidad).
+- Solo se puede asociar una OrdenReparacion a una Factura si la
+  orden esta en estado LISTO o ENTREGADO. El total de la factura
+  se calcula sumando, de todas las ordenes que agrupa: su mano
+  de obra + el precio de cada pieza usada x cantidad.
 
 
 ----------------------------------------------------------

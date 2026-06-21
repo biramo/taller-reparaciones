@@ -8,6 +8,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name="piezas")
@@ -18,7 +20,7 @@ import lombok.Setter;
 public class Pieza {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @NotBlank(message="No puede estar vacío el nombre")
     private String nombre;
@@ -28,4 +30,7 @@ public class Pieza {
 
     @PositiveOrZero(message="El stock no puede ser negativo")
     private int stock;
+
+    @OneToMany(mappedBy = "pieza")
+    private List<OrdenPieza> ordenesEnQueSeUsa = new ArrayList<>();
 }
