@@ -11,6 +11,7 @@ import lombok.Setter;
 @AllArgsConstructor
 public class TecnicoResponseDTO {
 
+    private Long id;
     private String nombre;
 
     private Especialidad especialidad;

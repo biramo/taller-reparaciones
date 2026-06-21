@@ -34,13 +34,13 @@ public class ClienteService {
 
     public ClienteResponseDTO obtenerPorId(Long id) {
         Cliente cliente = clienteRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Cliente no encontrado con id: " + id));
+                .orElseThrow(()-> ExceptionNoEncontradoId(id));
         return convertirAResponseDTO(cliente);
     }
 
     public void eliminar(Long id) {
         if (!clienteRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Cliente no encontrado con id: " + id);
+            throw ExceptionNoEncontradoId(id);
         }
         clienteRepository.deleteById(id);
     }
@@ -53,5 +53,9 @@ public class ClienteService {
                 cliente.getTelefono(),
                 cliente.getEmail()
         );
+    }
+
+    private ResourceNotFoundException ExceptionNoEncontradoId(Long id){
+        return new ResourceNotFoundException("Cliente no encontrado con id: " + id);
     }
 }
