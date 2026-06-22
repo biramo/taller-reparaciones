@@ -12,5 +12,6 @@ public class TecnicoCreateDTO {
     @NotBlank(message = "El nombre es obligatorio")
     private String nombre;
 
+
     private Especialidad especialidad;
 }

@@ -2,6 +2,7 @@ package com.taller.tallerreparaciones.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -29,4 +30,7 @@ public class OrdenPieza {
 
     @Positive(message = "La cantidad debe ser mayor que 0")
     private int cantidad;
+
+    @PositiveOrZero(message = "El precio unitario no puede ser negativo")
+    private double precioUnitario;
 }

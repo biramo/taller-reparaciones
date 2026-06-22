@@ -36,13 +36,13 @@ public class TecnicoService {
 
     public TecnicoResponseDTO obtenerPorId(Long id){
         Tecnico tecnico = tecnicoRepository.findById(id)
-                .orElseThrow(()-> ExceptionNoEncontradoId(id));
+                .orElseThrow(()-> exceptionNoEncontradoId(id));
         return convertirAResponseDTO(tecnico);
     }
 
     public void eliminar(Long id){
         if(!tecnicoRepository.existsById(id)){
-            throw ExceptionNoEncontradoId(id);
+            throw exceptionNoEncontradoId(id);
         }
         tecnicoRepository.deleteById(id);
     }
@@ -56,7 +56,7 @@ public class TecnicoService {
                 );
     }
 
-    private ResourceNotFoundException ExceptionNoEncontradoId(Long id){
+    private ResourceNotFoundException exceptionNoEncontradoId(Long id){
         return new ResourceNotFoundException("Tecnico no encontrado con id: " + id);
     }
 }

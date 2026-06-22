@@ -43,13 +43,13 @@ public class DispositivoService {
 
     public DispositivoResponseDTO obtenerPorId(Long id) {
         Dispositivo dispositivo = dispositivoRepository.findById(id)
-                .orElseThrow(() -> ExceptionNoEncontradoId(id));
+                .orElseThrow(() -> exceptionNoEncontradoId(id));
         return convertirAResponseDTO(dispositivo);
     }
 
     public void eliminar(Long id) {
         if (!dispositivoRepository.existsById(id)) {
-            throw ExceptionNoEncontradoId(id);
+            throw exceptionNoEncontradoId(id);
         }
         dispositivoRepository.deleteById(id);
     }
@@ -66,7 +66,7 @@ public class DispositivoService {
         );
     }
 
-    private ResourceNotFoundException ExceptionNoEncontradoId(Long id){
+    private ResourceNotFoundException exceptionNoEncontradoId(Long id){
         return new ResourceNotFoundException("Dispositivo no encontrado con id: " + id);
     }
 }

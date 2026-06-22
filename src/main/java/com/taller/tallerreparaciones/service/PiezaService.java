@@ -35,13 +35,13 @@ public class PiezaService {
 
     public PiezaResponseDTO obtenerPorId(Long id){
         Pieza pieza=piezaRepository.findById(id)
-                .orElseThrow(()-> ExceptionNoEncontradoId(id));
+                .orElseThrow(()-> exceptionNoEncontradoId(id));
         return convertirAResponseDTO(pieza);
     }
 
     public void eliminar(Long id){
         if(!piezaRepository.existsById(id)){
-            throw ExceptionNoEncontradoId(id);
+            throw exceptionNoEncontradoId(id);
         }
         piezaRepository.deleteById(id);
     }
@@ -55,8 +55,8 @@ public class PiezaService {
         );
     }
 
-    private ResourceNotFoundException ExceptionNoEncontradoId(Long id){
-        return new ResourceNotFoundException("Pieza no encontrado con id: " + id);
+    private ResourceNotFoundException exceptionNoEncontradoId(Long id){
+        return new ResourceNotFoundException("Pieza no encontrada con id: " + id);
     }
 
 }

@@ -75,14 +75,14 @@ public class OrdenReparacionService {
 
     public void eliminar(Long id) {
         if (!ordenReparacionRepository.existsById(id)) {
-            throw ExceptionNoEncontradoId(id);
+            throw exceptionNoEncontradoId(id);
         }
         ordenReparacionRepository.deleteById(id);
     }
 
     private OrdenReparacion buscarOrLanzar(Long id) {
         return ordenReparacionRepository.findById(id)
-                .orElseThrow(() -> ExceptionNoEncontradoId(id));
+                .orElseThrow(() -> exceptionNoEncontradoId(id));
     }
 
     private EstadoOrdenReparacion siguienteEstado(EstadoOrdenReparacion actual) {
@@ -112,7 +112,7 @@ public class OrdenReparacionService {
         );
     }
 
-    private ResourceNotFoundException ExceptionNoEncontradoId(Long id){
-        return new ResourceNotFoundException("Orden no encontrado con id: " + id);
+    private ResourceNotFoundException exceptionNoEncontradoId(Long id){
+        return new ResourceNotFoundException("Orden no encontrada con id: " + id);
     }
 }
