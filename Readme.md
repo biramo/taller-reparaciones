@@ -22,8 +22,7 @@ Por que este proyecto:
 - Tiene logica de negocio real (no solo guardar y leer): el
   estado de una orden de reparacion no puede saltarse pasos
   (no se puede "entregar" algo que no esta "listo").
-- Es un proyecto de portfolio reconocible: cualquiera entiende
-  "gestiono reparaciones" sin tener que explicarlo mucho.
+
 
 
 ----------------------------------------------------------
